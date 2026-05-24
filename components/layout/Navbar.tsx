@@ -4,8 +4,8 @@ import { IconMenu2, IconX } from '@tabler/icons-react';
 
 const navLinks = [
   { name: 'About', href: '#about' },
+  { name: 'Experience', href: '#credentials' },
   { name: 'Work', href: '#projects' },
-  { name: 'Content', href: '#content' },
   { name: 'Contact', href: '#contact' },
 ];
 
