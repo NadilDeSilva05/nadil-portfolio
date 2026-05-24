@@ -1,37 +1,35 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
-import { 
-  IconBrandGithub, 
-  IconBrandLinkedin, 
-  IconBrandInstagram, 
-  IconBrandYoutube, 
-  IconBrandX,
+import {
+  IconBrandGithub,
+  IconBrandLinkedin,
+  IconCheck,
   IconCopy,
-  IconCheck
+  IconMail,
+  IconMapPin,
+  IconPhone,
 } from '@tabler/icons-react';
 import ScrollReveal from '../ui/ScrollReveal';
 import GradientText from '../ui/GradientText';
 
+const email = 'nadildesilva1@gmail.com';
+
 const socials = [
-  { icon: IconBrandGithub, name: 'GitHub', link: 'https://github.com' },
-  { icon: IconBrandLinkedin, name: 'LinkedIn', link: 'https://linkedin.com' },
-  { icon: IconBrandInstagram, name: 'Instagram', link: 'https://instagram.com' },
-  { icon: IconBrandYoutube, name: 'YouTube', link: 'https://youtube.com' },
-  { icon: IconBrandX, name: 'X', link: 'https://x.com' },
+  { icon: IconBrandGithub, name: 'GitHub', link: 'https://github.com/NadilDeSilva05' },
+  { icon: IconBrandLinkedin, name: 'LinkedIn', link: 'https://www.linkedin.com/in/nadil-de-silva-b4b4b8296' },
 ];
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
 
   const copyEmail = () => {
-    navigator.clipboard.writeText('nadil@email.com');
+    navigator.clipboard.writeText(email);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
   return (
     <section id="contact" className="py-32 px-6 relative overflow-hidden">
-      {/* Background Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#00F5FF] opacity-10 blur-[150px] rounded-full" />
 
       <div className="max-w-5xl mx-auto text-center relative z-10">
@@ -40,23 +38,22 @@ export default function Contact() {
             className="text-5xl md:text-7xl lg:text-8xl font-bold mb-8"
             style={{ fontFamily: 'Syne, sans-serif' }}
           >
-            LET'S BUILD
+            LET&apos;S BUILD
             <br />
             <GradientText>SOMETHING GREAT.</GradientText>
           </motion.h2>
 
           <p className="text-lg md:text-xl text-white/70 mb-12 max-w-2xl mx-auto">
-            Whether it's a product, a campaign, or a crazy idea — I'm in.
+            Open to software engineering opportunities, product work, and teams that care about reliable execution.
           </p>
 
-          {/* Email with Copy */}
-          <motion.div
-            className="inline-flex items-center gap-3 mb-16 group cursor-pointer"
+          <motion.button
+            className="inline-flex items-center gap-3 mb-8 group cursor-pointer"
             onClick={copyEmail}
-            whileHover={{ scale: 1.05 }}
+            whileHover={{ scale: 1.03 }}
           >
-            <span className="text-2xl md:text-4xl font-bold font-mono relative">
-              nadil@email.com
+            <span className="text-xl md:text-4xl font-bold font-mono relative break-all">
+              {email}
               <motion.span
                 className="absolute -bottom-2 left-0 right-0 h-1 bg-gradient-to-r from-[#00F5FF] to-[#8B5CF6]"
                 initial={{ scaleX: 0 }}
@@ -65,19 +62,30 @@ export default function Contact() {
                 style={{ transformOrigin: 'left' }}
               />
             </span>
-            <motion.div
-              whileHover={{ rotate: 10 }}
-              className="p-2 rounded-full bg-white/5 border border-white/10"
-            >
+            <span className="p-2 rounded-full bg-white/5 border border-white/10">
               {copied ? (
                 <IconCheck className="text-green-400" size={20} />
               ) : (
                 <IconCopy className="text-white/60 group-hover:text-[#00F5FF] transition-colors" size={20} />
               )}
-            </motion.div>
-          </motion.div>
+            </span>
+          </motion.button>
 
-          {/* Social Icons */}
+          <div className="flex flex-col md:flex-row items-center justify-center gap-4 mb-14 text-sm font-mono text-white/70">
+            <a href={`mailto:${email}`} className="inline-flex items-center gap-2 hover:text-[#00F5FF] transition-colors">
+              <IconMail size={18} />
+              Email
+            </a>
+            <a href="tel:+94786068678" className="inline-flex items-center gap-2 hover:text-[#00F5FF] transition-colors">
+              <IconPhone size={18} />
+              +94 78 6068678
+            </a>
+            <span className="inline-flex items-center gap-2">
+              <IconMapPin size={18} />
+              Matara, Sri Lanka
+            </span>
+          </div>
+
           <div className="flex items-center justify-center gap-4 mb-16">
             {socials.map((social, index) => (
               <motion.a
@@ -85,6 +93,7 @@ export default function Contact() {
                 href={social.link}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={social.name}
                 className="w-14 h-14 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm flex items-center justify-center group"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -103,7 +112,6 @@ export default function Contact() {
             ))}
           </div>
 
-          {/* Availability Status */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -117,7 +125,7 @@ export default function Contact() {
               style={{ boxShadow: '0 0 10px rgba(74, 222, 128, 0.8)' }}
             />
             <span className="text-sm font-mono text-white/80">
-              Currently open to freelance & full-time opportunities
+              Currently open to freelance and full-time opportunities
             </span>
           </motion.div>
         </ScrollReveal>

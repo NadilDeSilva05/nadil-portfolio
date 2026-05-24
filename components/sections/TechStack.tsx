@@ -2,24 +2,26 @@ import { motion } from 'motion/react';
 
 const devStack = [
   'Next.js',
+  'React.js',
   'Node.js',
   'React Native',
+  'Flutter',
+  'JavaScript',
+  'Dart',
   'MongoDB',
   'Firebase',
-  'TypeScript',
-  'Tailwind CSS',
-  'REST APIs',
+  'Backend APIs',
 ];
 
-const creativeStack = [
-  'Figma',
-  'Adobe Premiere Pro',
-  'After Effects',
-  'Photoshop',
-  'Canva',
-  'CapCut',
-  'Illustrator',
-  'DaVinci Resolve',
+const toolsStack = [
+  'GitHub',
+  'Bitbucket',
+  'Sourcetree',
+  'Jira',
+  'Google Play Store',
+  'Agile/Scrum',
+  'SEO Optimisation',
+  'Cross-platform Apps',
 ];
 
 interface TickerProps {
@@ -97,7 +99,7 @@ export default function TechStack() {
           {/* Creative Stack - Right to Left */}
           <div>
             <div className="font-mono text-xs text-[#8B5CF6] mb-2 px-6">CREATIVE</div>
-            <Ticker items={creativeStack} direction="right" />
+            <Ticker items={toolsStack} direction="right" />
           </div>
         </div>
       </div>

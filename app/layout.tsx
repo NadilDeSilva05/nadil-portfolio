@@ -15,9 +15,9 @@ const dmMono = DM_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Nadil De Silva | Software Engineer & Content Creator",
+  title: "Nadil De Silva | Associate Software Engineer",
   description:
-    "Portfolio of Nadil De Silva — Next.js developer, software engineer, and content creator based in Sri Lanka.",
+    "Portfolio of Nadil De Silva, an Associate Software Engineer in Matara, Sri Lanka building web and mobile applications with Next.js, Node.js, React Native, Firebase, and MongoDB.",
 };
 
 export default function RootLayout({
