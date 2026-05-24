@@ -11,6 +11,7 @@ import About from "@/components/sections/About";
 import TechStack from "@/components/sections/TechStack";
 import Projects from "@/components/sections/Projects";
 import Credentials from "@/components/sections/Credentials";
+import ContentCreation from "@/components/sections/ContentCreation";
 import Contact from "@/components/sections/Contact";
 
 export default function PortfolioApp() {
@@ -71,6 +72,7 @@ export default function PortfolioApp() {
           <TechStack />
           <Credentials />
           <Projects />
+          <ContentCreation />
           <Contact />
           <Footer />
         </div>
